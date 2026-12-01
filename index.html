@@ -15,7 +15,13 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-  <div id="app" class="app-shell">
+  <div id="app" class="app-shell" data-tab="today">
+    <!-- Lightweight Ambient Color Layer (Pure CSS radial gradients, zero blur filter) -->
+    <div class="ambient-backdrop" aria-hidden="true">
+      <span class="ambient-blob ambient-blob--a"></span>
+      <span class="ambient-blob ambient-blob--b"></span>
+    </div>
+
     <!-- Offline / Sync Status Banner (hidden unless offline or syncing feedback needed) -->
     <div id="status-banner" class="status-banner" hidden aria-live="polite"></div>
 
