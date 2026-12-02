@@ -95,7 +95,7 @@ export function checkReminders() {
     const [h,m] = c.start.split(':').map(Number);
     const start = new Date(now); start.setHours(h,m,0,0);
     const diff = Math.round((start-now)/60000);
-    if (diff === Number(academic.reminderMinutes)) pushAlert('class', 'Kuliah sebentar lagi', `${c.name} dimulai pukul ${c.start} · ${c.room || 'Ruang belum diatur'}`, `class:${toDateKey()}/${c.id}/${c.start}`);
+    if (diff <= Number(academic.reminderMinutes) && diff > Number(academic.reminderMinutes) - 1) pushAlert('class', 'Kuliah sebentar lagi', `${c.name} dimulai pukul ${c.start} · ${c.room || 'Ruang belum diatur'}`, `class:${toDateKey()}/${c.id}/${c.start}`);
   }
   for (const task of store.data.tasks) {
     if (task.done) continue;
@@ -106,7 +106,7 @@ export function checkReminders() {
     const [h,m] = dueTime.split(':').map(Number);
     const due = new Date(y,mo-1,d,h,m,0,0);
     const diff = Math.round((due-now)/60000);
-    if (diff === Number(academic.taskReminderMinutes)) pushAlert('task', 'Tenggat tugas mendekat', `${task.title} · tenggat pukul ${dueTime}`, `task:${task.id}:${dueDate}:${dueTime}`);
+    if (diff <= Number(academic.taskReminderMinutes) && diff > Number(academic.taskReminderMinutes) - 1) pushAlert('task', 'Tenggat tugas mendekat', `${task.title} · tenggat pukul ${dueTime}`, `task:${task.id}:${dueDate}:${dueTime}`);
   }
 }
 
