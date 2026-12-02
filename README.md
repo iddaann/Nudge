@@ -13,7 +13,7 @@ Web app to-do list harian bergaya mobile-first yang terintegrasi dengan **Google
 1. **Today**: Hero focus card prioritas tertinggi (`Start focus`, `Done`, `Skip`), daftar tugas terlewat (`OVERDUE` + `Move to today`), serta pengelompokan `Morning`, `Afternoon`, `Evening`, `Anytime`.
 2. **Schedule & Month**: Strip minggu 7 hari dengan indikator titik tugas, kartu blok aktif `NOW` + progress bar, penanda garis `now HH:MM` kronologis, deteksi jadwal bentrok (`overlap`), serta tampilan kalender bulanan (`Month`).
 3. **Classroom**: Filter tugas Classroom (`Pending`, `This Week`, `Missing`, `Turned In`), filter per mata kuliah, tombol 1-tap `Plan today`, `+ Calendar`, dan tautan langsung ke Classroom.
-4. **Sync & App**: Koneksi Google OAuth 2.0 langsung dari browser, filter kelas/kalender, bahasa **EN / ID**, ekspor/impor JSON, dan instalasi PWA.
+4. **Jadwal Kuliah**: Tambah jadwal mata kuliah berulang mingguan, ruang, dosen, deteksi bentrok, dan ringkasan kelas berikutnya.\n5. **Notifikasi**: Pengingat jadwal kuliah dan tenggat tugas, pusat notifikasi, serta pengaturan jeda pengingat dan izin notifikasi browser. Pengingat otomatis berjalan saat aplikasi terbuka; browser dapat membatasi proses ketika aplikasi ditutup.\n6. **Sync & App**: Koneksi Google OAuth 2.0 langsung dari browser, filter kelas/kalender, bahasa **EN / ID**, ekspor/impor JSON, dan instalasi PWA.
 
 ## Cara Menjalankan di Lokal & HP
 Karena menggunakan ES Modules dan Service Worker, buka folder ini melalui HTTP server lokal (bukan `file://`):

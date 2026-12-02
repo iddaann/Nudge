@@ -1,10 +1,11 @@
-const CACHE_NAME = 'dayflow-shell-v1';
+const CACHE_NAME = 'dayflow-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
   './js/app.js',
+  './js/academic.js',
   './js/store.js',
   './js/i18n.js',
   './js/google-api.js',

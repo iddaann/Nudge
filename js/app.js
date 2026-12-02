@@ -1,4 +1,5 @@
 import { t } from './i18n.js';
+import { renderClassesView, renderNotificationsView, addClass, deleteClass, saveReminderSettings, markAlertsRead, checkReminders } from './academic.js';
 import { store, toDateKey, addDaysKey, parseDateKey } from './store.js';
 import {
   requestGoogleToken,
@@ -73,6 +74,10 @@ function renderActiveView() {
     mainEl.innerHTML = renderScheduleView(data, ui);
   } else if (ui.activeTab === 'classroom') {
     mainEl.innerHTML = renderClassroomView(data, ui);
+  } else if (ui.activeTab === 'classes') {
+    mainEl.innerHTML = renderClassesView();
+  } else if (ui.activeTab === 'notifications') {
+    mainEl.innerHTML = renderNotificationsView();
   } else if (ui.activeTab === 'settings') {
     mainEl.innerHTML = renderSettingsView(data, ui, Boolean(deferredInstallPrompt));
   }
@@ -232,6 +237,38 @@ async function dispatchAction(actionEl) {
       renderActiveView();
       mainEl.scrollTop = 0;
       window.scrollTo({ top: 0 });
+      break;
+
+    case 'open-notifications':
+      store.ui.activeTab = 'notifications';
+      renderActiveView();
+      break;
+
+    case 'delete-class':
+      deleteClass(actionEl.dataset.id);
+      renderActiveView();
+      showToast('Jadwal kuliah dihapus');
+      break;
+
+    case 'save-reminder-settings': {
+      const classMinutes = document.getElementById('class-reminder')?.value || 15;
+      const taskMinutes = document.getElementById('task-reminder')?.value || 60;
+      saveReminderSettings(classMinutes, taskMinutes);
+      showToast('Pengaturan pengingat disimpan');
+      break;
+    }
+
+    case 'enable-notifications':
+      if ('Notification' in window) {
+        const permission = await Notification.requestPermission();
+        showToast(permission === 'granted' ? 'Notifikasi berhasil diaktifkan' : 'Izin notifikasi belum diberikan');
+        renderActiveView();
+      } else showToast('Browser tidak mendukung notifikasi');
+      break;
+
+    case 'mark-alerts-read':
+      markAlertsRead();
+      renderActiveView();
       break;
 
     case 'open-add':
@@ -502,6 +539,17 @@ fabAddBtn.addEventListener('click', () => {
 
 // Delegated Form & File Input Handlers
 document.addEventListener('submit', async (e) => {
+  const classForm = e.target.closest('#class-form');
+  if (classForm) {
+    e.preventDefault();
+    const fd = new FormData(classForm);
+    try {
+      addClass({ name: String(fd.get('name') || '').trim(), day: Number(fd.get('day')), room: String(fd.get('room') || '').trim(), start: String(fd.get('start') || ''), end: String(fd.get('end') || ''), lecturer: String(fd.get('lecturer') || '').trim() });
+      showToast('Jadwal kuliah berhasil disimpan');
+      renderActiveView();
+    } catch (err) { showToast(err.message); }
+    return;
+  }
   const form = e.target.closest('#task-form');
   if (!form) return;
   e.preventDefault();
@@ -577,7 +625,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
   if (store.ui.activeTab === 'settings') renderActiveView();
 });
 
-const VALID_TABS = new Set(['today', 'classroom', 'schedule', 'settings']);
+const VALID_TABS = new Set(['today', 'classroom', 'schedule', 'classes', 'notifications', 'settings']);
 const initialHash = window.location.hash.replace('#', '').toLowerCase();
 if (VALID_TABS.has(initialHash)) {
   store.ui.activeTab = initialHash;
@@ -599,6 +647,9 @@ store.subscribe(() => {
 
 updateNetworkBanner();
 renderActiveView();
+checkReminders();
+setInterval(checkReminders, 15000);
+window.addEventListener('nudge-alert', () => { if (store.ui.activeTab === 'notifications') renderActiveView(); else showToast('Ada pengingat baru'); });
 syncFocusTimerEngine();
 
 // Register lightweight Service Worker for mobile offline app-shell caching
